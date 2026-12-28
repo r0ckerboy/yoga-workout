@@ -78,6 +78,18 @@
   .use b{font-weight:700}
   .draft{font-size:12px;color:var(--muted);border:1px dashed rgba(22,19,15,.3);
     border-radius:12px;padding:10px 12px;margin-top:12px;background:#fff}
+  .cats{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding:2px 2px 10px;margin:0 0 6px;scroll-snap-type:x proximity}
+  .cat{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;cursor:pointer;
+    font-family:"Comfortaa",sans-serif;font-size:12px;font-weight:700;letter-spacing:.02em;
+    padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;
+    color:var(--ink);box-shadow:2px 2px 0 var(--ink);width:auto;min-width:0}
+  .cat.is-on{background:var(--yellow)}
+  .cat .n{opacity:.55;font-weight:400;margin-left:4px}
+  .cat-title{font-family:"Caveat",cursive;font-size:32px;font-weight:700;
+    margin:26px 0 4px;display:flex;align-items:baseline;gap:10px}
+  .cat-title small{font-family:"Comfortaa",sans-serif;font-size:11px;font-weight:400;
+    color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
   footer{margin-top:24px;padding-top:14px;border-top:2px dashed rgba(22,19,15,.2);
     font-size:12px;color:var(--muted);text-align:center}
 </style>
@@ -92,12 +104,14 @@
   </div>
 
   <h1>Рецепты</h1>
-  <p class="sub">вафли · пастила · мармелад · блины · соусы · тесто</p>
+  <p class="sub">13 рецептов · 5 категорий</p>
 
+  <div class="cats" id="cats"></div>
   <div class="divider"><span>❦</span></div>
+  <div id="list">
 
   <!-- ─── Рецепт 1 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="zavtraki">
     <div class="recipe-head">
       <div class="no">1</div>
       <h2>Вафли из мягкого творога</h2>
@@ -131,10 +145,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 2 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="osnovnoe">
     <div class="recipe-head">
       <div class="no">2</div>
       <h2>Нежные вафли из куриного филе</h2>
@@ -158,10 +170,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 3 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="deserty">
     <div class="recipe-head">
       <div class="no">3</div>
       <h2>Коллагеновая яблочная пастила</h2>
@@ -188,10 +198,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 4 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="deserty">
     <div class="recipe-head">
       <div class="no">4</div>
       <h2>Тыквенный мармелад</h2>
@@ -220,10 +228,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 5 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="zavtraki">
     <div class="recipe-head">
       <div class="no">5</div>
       <h2>Блины в бутылке</h2>
@@ -255,10 +261,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 6 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="sousy">
     <div class="recipe-head">
       <div class="no">6</div>
       <h2>Медово-соевый соус с горчицей</h2>
@@ -278,10 +282,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 7 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="sousy">
     <div class="recipe-head">
       <div class="no">7</div>
       <h2>Быстрый барбекю-соус</h2>
@@ -302,10 +304,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 8 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="sousy">
     <div class="recipe-head">
       <div class="no">8</div>
       <h2>Классический сырный соус</h2>
@@ -325,10 +325,8 @@
     </div>
   </article>
 
-  <div class="divider"><span>❦</span></div>
-
   <!-- ─── Рецепт 9 ─── -->
-  <article class="recipe">
+  <article class="recipe" data-cat="testo">
     <div class="recipe-head">
       <div class="no">9</div>
       <h2>Тесто для лепки</h2>
@@ -357,9 +355,210 @@
     </div>
   </article>
 
+  <!-- ─── Рецепт 10 ─── -->
+  <article class="recipe" data-cat="deserty">
+    <div class="recipe-head">
+      <div class="no">10</div>
+      <h2>Супербелковый коллагеновый десерт</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Творожный слой</h3>
+        <ul class="ing">
+          <li><span class="qty">15 г</span><span>желатина</span></li>
+          <li><span class="qty">170 мл</span><span>молока</span></li>
+          <li><span class="qty">400 г</span><span>творога</span></li>
+          <li><span class="qty">по вкусу</span><span class="add">сахарозаменитель, ваниль</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Шоколадный слой</h3>
+        <ul class="ing">
+          <li><span class="qty">5 г</span><span>желатина</span></li>
+          <li><span class="qty">15 г</span><span>какао</span></li>
+          <li><span class="qty">150 мл</span><span>молока</span></li>
+          <li><span class="qty">по вкусу</span><span class="add">сахарозаменитель</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Желатин (15 г) залить молоком (170 мл) и дать набухнуть, затем прогреть до растворения (не кипятить).</li>
+          <li>Творог (400 г) соединить с сахарозаменителем и ванилью, влить растворённый желатин и пробить блендером до однородности. Вылить в форму и убрать в холодильник.</li>
+          <li>Для шоколадного слоя желатин (5 г) залить молоком (150 мл), дать набухнуть, прогреть. Добавить какао (15 г) и сахарозаменитель, перемешать (можно пробить блендером).</li>
+          <li>Аккуратно вылить шоколадный слой поверх застывшего творожного.</li>
+          <li>Дать десерту полностью застыть в холодильнике, затем нарезать на брусочки.</li>
+        </ol>
+      </div>
+      <p class="note">Без сахара и шоколада!</p>
+    </div>
+  </article>
+
+  <!-- ─── Рецепт 11 ─── -->
+  <article class="recipe" data-cat="osnovnoe">
+    <div class="recipe-head">
+      <div class="no">11</div>
+      <h2>Сырные лепёшки на кефире</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Тесто</h3>
+        <ul class="ing">
+          <li><span class="qty">300 мл</span><span>кефира</span></li>
+          <li><span class="qty">1 шт</span><span>яйцо</span></li>
+          <li><span class="qty">1 ч. л.</span><span>соли</span></li>
+          <li><span class="qty">1 ч. л.</span><span>сахара</span></li>
+          <li><span class="qty">3 ст. л.</span><span>растительного масла</span></li>
+          <li><span class="qty">450 г</span><span>муки</span></li>
+          <li><span class="qty">10 г</span><span>разрыхлителя</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Начинка</h3>
+        <ul class="ing">
+          <li><span class="qty">350 г</span><span>сыра сулугуни</span></li>
+          <li><span class="qty">1 шт</span><span>яйцо</span></li>
+          <li><span class="qty">по вкусу</span><span class="add">соль</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Смешать венчиком кефир, яйцо, соль, сахар и растительное масло. Добавить муку с разрыхлителем и замесить мягкое тесто. Оставить отдохнуть на 10–15 минут.</li>
+          <li>Для начинки натереть сулугуни на крупной терке, добавить яйцо и соль по вкусу, хорошо перемешать.</li>
+          <li>Разделить тесто и начинку на равные части. Раскатать кусочек теста, в центр выложить начинку, собрать края в мешочек и защипнуть.</li>
+          <li>Аккуратно раскатать или размять руками в круглую лепёшку по размеру сковороды.</li>
+          <li>Обжаривать на сухой сковороде под крышкой на среднем огне с двух сторон до золотистого цвета. Горячие лепёшки обильно смазать сливочным маслом.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- ─── Рецепт 12 ─── -->
+  <article class="recipe" data-cat="testo">
+    <div class="recipe-head">
+      <div class="no">12</div>
+      <h2>Универсальное дрожжевое тесто</h2>
+    </div>
+    <div class="recipe-body">
+      <p class="note" style="margin:0 0 12px">На 1,5 кг теста</p>
+      <div class="part">
+        <h3>Опара</h3>
+        <ul class="ing">
+          <li><span class="qty">200 г</span><span>молока</span></li>
+          <li><span class="qty">8 г</span><span>сухих дрожжей</span></li>
+          <li><span class="qty">10 г</span><span>сахара</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Тесто</h3>
+        <ul class="ing">
+          <li><span class="qty">1 порц.</span><span>опара</span></li>
+          <li><span class="qty">1000 г</span><span>пшеничной муки</span></li>
+          <li><span class="qty">10 г</span><span>соли</span></li>
+          <li><span class="qty">500 г</span><span>воды</span></li>
+          <li><span class="qty">30 г</span><span>растительного масла</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Для опары в тёплое молоко (35–38 °C) добавить сахар и дрожжи, перемешать, накрыть полотенцем и оставить в тёплом месте на 30–40 минут до активного подъёма.</li>
+          <li>В чаше миксера соединить муку, соль, масло, опару и воду. Замешивать на средней скорости ~10 минут до гладкой, эластичной консистенции.</li>
+          <li>Скатать тесто в шар, оставить в смазанной маслом деже, накрыть и выдержать в тёплом месте 1 час, пока объём не увеличится в 2 раза.</li>
+        </ol>
+      </div>
+      <div class="macros">
+        <div class="m"><div class="v">243</div><div class="l">ккал</div></div>
+        <div class="m"><div class="v">6,6</div><div class="l">белки</div></div>
+        <div class="m"><div class="v">4,0</div><div class="l">жиры</div></div>
+        <div class="m"><div class="v">43,5</div><div class="l">углеводы</div></div>
+      </div>
+      <p class="note">КБЖУ на 100 г · время: 1 час 50 минут</p>
+    </div>
+  </article>
+
+  <!-- ─── Рецепт 13 ─── -->
+  <article class="recipe" data-cat="deserty">
+    <div class="recipe-head">
+      <div class="no">13</div>
+      <h2>Белок и клетчатка в шоко печенье</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">200 г</span><span>красной фасоли (консерв. или отварной)</span></li>
+          <li><span class="qty">50 г</span><span>кокосового сахара / демерара</span></li>
+          <li><span class="qty">100 г</span><span>кешью урбеча</span></li>
+          <li><span class="qty">50 г</span><span>яблочного пюре</span></li>
+          <li><span class="qty">50 г</span><span>миндальной муки</span></li>
+          <li><span class="qty">30 г</span><span>какао</span></li>
+          <li><span class="qty">щепотка</span><span>соли</span></li>
+          <li><span class="qty">1 ч. л.</span><span>разрыхлителя</span></li>
+          <li><span class="qty">1/2 ч. л.</span><span>корицы</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Соединить фасоль, урбеч, пюре и пробить погружным блендером до однородной массы.</li>
+          <li>Всыпать все остальные ингредиенты и вымесить тесто.</li>
+          <li>Мокрыми руками сформировать печенье и выпекать 15–20 минут в разогретой до 180 °C духовке.</li>
+        </ol>
+      </div>
+      <p class="note">Калий: 1500–1700 мг</p>
+    </div>
+  </article>
+
   <footer>
     По рецепту-референсу · всё храню на этой странице
   </footer>
 </div>
+
+
+<script>
+(function(){
+  var LABEL={zavtraki:'Завтраки',deserty:'Десерты',sousy:'Соусы',osnovnoe:'Основное',testo:'Тесто и заготовки'};
+  var ORDER=['zavtraki','deserty','sousy','osnovnoe','testo'];
+  var list=document.getElementById('list'), cats=document.getElementById('cats');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#list article.recipe'));
+
+  function render(filter){
+    list.innerHTML='';
+    var groups=ORDER.map(function(c){
+      return {c:c, items:cards.filter(function(a){return a.dataset.cat===c;})};
+    }).filter(function(g){return g.items.length && (filter==='all'||filter===g.c);});
+
+    groups.forEach(function(g){
+      if(filter==='all'){
+        var h=document.createElement('h2'); h.className='cat-title';
+        h.innerHTML=LABEL[g.c]+' <small>'+g.items.length+'</small>';
+        list.appendChild(h);
+      }
+      g.items.forEach(function(a,i){
+        var n=a.querySelector('.no'); if(n) n.textContent=i+1;
+        list.appendChild(a);
+      });
+    });
+  }
+
+  function build(){
+    var all=document.createElement('button'); all.className='cat is-on'; all.dataset.f='all';
+    all.innerHTML='Все<span class="n">'+cards.length+'</span>'; cats.appendChild(all);
+    ORDER.forEach(function(c){
+      var n=cards.filter(function(a){return a.dataset.cat===c;}).length; if(!n) return;
+      var b=document.createElement('button'); b.className='cat'; b.dataset.f=c;
+      b.innerHTML=LABEL[c]+'<span class="n">'+n+'</span>'; cats.appendChild(b);
+    });
+    cats.addEventListener('click',function(e){
+      var b=e.target.closest('.cat'); if(!b) return;
+      Array.prototype.forEach.call(cats.children,function(x){x.classList.toggle('is-on',x===b);});
+      render(b.dataset.f);
+    });
+  }
+  render('all'); build();
+})();
+</script>
 </body>
 </html>
