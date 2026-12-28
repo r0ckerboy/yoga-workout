@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffdf7">
+<title>Рецепты полезных вафель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf7; --ink:#16130f; --muted:#6b6254; --soft:#f6f1e4;
+    --yellow:#ffd60a; --red:#e23b2e;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Comfortaa",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+
+  .navback{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .navback a{font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;
+    background:#fff;border:2px solid var(--ink);border-radius:10px;padding:7px 11px;font-family:"Comfortaa",sans-serif}
+
+  h1{font-family:"Caveat",cursive;font-size:clamp(38px,11vw,60px);line-height:.95;
+    text-align:center;margin:6px 0 4px;font-weight:700}
+  .sub{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.08em;
+    text-transform:uppercase;margin:0 0 10px}
+  .divider{display:flex;align-items:center;gap:10px;margin:18px 0;color:var(--ink)}
+  .divider::before,.divider::after{content:"";flex:1;border-top:2px dashed var(--ink);opacity:.35}
+  .divider span{font-size:18px;letter-spacing:.3em;opacity:.6}
+
+  .recipe{background:#fff;border:2px solid var(--ink);border-radius:20px;
+    box-shadow:4px 4px 0 var(--ink);overflow:hidden;margin-bottom:18px}
+  .recipe-head{display:flex;align-items:center;gap:12px;padding:14px 16px;
+    background:var(--soft);border-bottom:2px solid var(--ink)}
+  .recipe-head .no{flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;
+    font-weight:700;font-size:16px;font-family:"Comfortaa",sans-serif}
+  .recipe-head h2{font-family:"Caveat",cursive;font-size:30px;font-weight:700;
+    line-height:1;margin:0}
+
+  .recipe-body{padding:14px 16px 18px}
+  .part{margin:0 0 14px}
+  .part:last-child{margin-bottom:0}
+  .part h3{font-family:"Caveat",cursive;font-size:24px;font-weight:700;margin:0 0 6px;color:var(--red)}
+  ul.ing{list-style:none;margin:0;padding:0}
+  ul.ing li{display:flex;align-items:baseline;gap:8px;font-size:15px;padding:5px 0;
+    border-bottom:1px dashed rgba(22,19,15,.18)}
+  ul.ing li:last-child{border-bottom:none}
+  ul.ing .qty{flex:0 0 auto;font-weight:700;min-width:74px}
+  ul.ing .add{color:var(--muted)}
+
+  .macros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .m{border:2px solid var(--ink);border-radius:14px;padding:9px 4px;text-align:center;min-width:0}
+  .m .v{font-size:16px;font-weight:700;line-height:1.1}
+  .m .l{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .m.cal{background:var(--yellow)}
+  .m.p{background:#fff}
+  .m.f{background:#fff}
+  .m.c{background:#fff}
+
+  .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+  .draft{font-size:12px;color:var(--muted);border:1px dashed rgba(22,19,15,.3);
+    border-radius:12px;padding:10px 12px;margin-top:12px;background:#fff}
+  footer{margin-top:24px;padding-top:14px;border-top:2px dashed rgba(22,19,15,.2);
+    font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="navback">
+    <a href="index.html">← главная</a>
+    <a href="yoga.html">йога</a>
+    <a href="kettlebell.html">гиря</a>
+    <a href="diary.html">дневник</a>
+  </div>
+
+  <h1>Рецепты полезных вафель</h1>
+  <p class="sub">белок · без сахара · быстро</p>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 1 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">1</div>
+      <h2>Вафли из мягкого творога</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Тесто</h3>
+        <ul class="ing">
+          <li><span class="qty">1 шт</span><span>яйцо</span></li>
+          <li><span class="qty">35 г</span><span>муки</span></li>
+          <li><span class="qty">70 г</span><span>мягкого творога</span></li>
+          <li><span class="qty">2 г</span><span>разрыхлителя</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Начинка</h3>
+        <ul class="ing">
+          <li><span class="qty">30 г</span><span>ветчины из индейки</span></li>
+          <li><span class="qty">15 г</span><span>лёгкого сыра</span></li>
+        </ul>
+      </div>
+      <div class="macros">
+        <div class="m cal"><div class="v">331</div><div class="l">ккал</div></div>
+        <div class="m p"><div class="v">31.2</div><div class="l">белки</div></div>
+        <div class="m f"><div class="v">9.9</div><div class="l">жиры</div></div>
+        <div class="m c"><div class="v">28.6</div><div class="l">углеводы</div></div>
+      </div>
+      <p class="note">КБЖУ на порцию. Смешай тесто, вылей в разогретую вафельницу,
+         выпекай ~4–5 минут. Начинку кладём внутрь или сверху.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 2 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">2</div>
+      <h2>Нежные вафли из куриного филе</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Тесто</h3>
+        <ul class="ing">
+          <li><span class="qty">150 г</span><span>куриного фарша</span></li>
+          <li><span class="qty">1 шт</span><span>яйцо</span></li>
+          <li><span class="qty">20 г</span><span>муки</span></li>
+          <li><span class="qty">20 г</span><span>лёгкого сыра</span></li>
+          <li><span class="qty">30 г</span><span>сметаны 10%</span></li>
+          <li><span class="qty">по вкусу</span><span class="add">специи</span></li>
+        </ul>
+      </div>
+      <p class="note">Фарш + яйцо + мука + сыр + сметана + специи — перемешать,
+         выкладывать в вафельницу ложкой, ~5–6 минут до румяности.</p>
+      <p class="draft">КБЖУ для этого рецепта на картинке не указано.</p>
+    </div>
+  </article>
+
+  <footer>
+    По рецепту-референсу · всё храню на этой странице
+  </footer>
+</div>
+</body>
+</html>
