@@ -67,6 +67,15 @@
   .m.c{background:#fff}
 
   .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+  ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+  ol.steps li{position:relative;counter-increment:s;padding:0 0 10px 30px;font-size:14px;line-height:1.45}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:21px;height:21px;
+    border-radius:50%;background:var(--yellow);border:2px solid var(--ink);
+    font-size:11px;font-weight:700;display:grid;place-items:center}
+  ol.steps li:last-child{padding-bottom:0}
+  .use{font-size:13px;margin:12px 0 0;padding:10px 12px;background:var(--soft);
+    border-radius:12px;border:2px solid var(--ink)}
+  .use b{font-weight:700}
   .draft{font-size:12px;color:var(--muted);border:1px dashed rgba(22,19,15,.3);
     border-radius:12px;padding:10px 12px;margin-top:12px;background:#fff}
   footer{margin-top:24px;padding-top:14px;border-top:2px dashed rgba(22,19,15,.2);
@@ -82,8 +91,8 @@
     <a href="diary.html">дневник</a>
   </div>
 
-  <h1>Рецепты полезных вафель</h1>
-  <p class="sub">белок · без сахара · быстро</p>
+  <h1>Рецепты</h1>
+  <p class="sub">вафли · пастила · мармелад · блины · соусы · тесто</p>
 
   <div class="divider"><span>❦</span></div>
 
@@ -146,6 +155,205 @@
       <p class="note">Фарш + яйцо + мука + сыр + сметана + специи — перемешать,
          выкладывать в вафельницу ложкой, ~5–6 минут до румяности.</p>
       <p class="draft">КБЖУ для этого рецепта на картинке не указано.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 3 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">3</div>
+      <h2>Коллагеновая яблочная пастила</h2>
+    </div>
+    <img class="sketch" src="img/r1.webp" alt="Скетч: яблоки, кастрюля, блендер, желатин, пастила кубиками" loading="lazy">
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">5 шт</span><span>яблок</span></li>
+          <li><span class="qty">20 г</span><span>желатина быстрорастворимого</span></li>
+          <li><span class="qty">100 мл</span><span>воды</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Яблоки почистить, порезать на кусочки, влить воду и кипятить на медленном огне, постоянно помешивая, 20–25 минут.</li>
+          <li>Пробить блендером в пюре, всыпать желатин и сразу взбивать на высоких оборотах 20 минут (может дольше — зависит от мощности миксера). Масса должна получиться воздушной и плотной, не стекать.</li>
+          <li>Форму застелить плёнкой и выложить пастилу. Сверху накрыть плёнкой в контакт и убрать в холодильник на ночь. Утром снять плёнку и нарезать на кусочки.</li>
+        </ol>
+      </div>
+      <p class="note">Очень рекомендую с кофе или чаем.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 4 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">4</div>
+      <h2>Тыквенный мармелад</h2>
+    </div>
+    <img class="sketch" src="img/r2.webp" alt="Скетч: тыква, банан, малина, агар-агар, кастрюля, мармелад" loading="lazy">
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">60 г</span><span>тыквы</span></li>
+          <li><span class="qty">1/2 шт</span><span>банана</span></li>
+          <li><span class="qty">7 шт</span><span>малины</span></li>
+          <li><span class="qty">150 мл</span><span>воды</span></li>
+          <li><span class="qty">2 ч. л.</span><span>агар-агара</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>В блендере соединить варёную тыкву, банан и малину, пробить.</li>
+          <li>Массу переложить в кастрюлю, добавить воду и агар-агар, хорошо перемешать.</li>
+          <li>Довести до кипения, варить ещё 3 минуты, снять с огня и разлить по формочкам.</li>
+          <li>Убрать в холодильник на 15 минут.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 5 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">5</div>
+      <h2>Блины в бутылке</h2>
+    </div>
+    <img class="sketch" src="img/r3.webp" alt="Скетч: бутылка с тестом, молоко, яйца, мука, сковорода, стопка блинов" loading="lazy">
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">250 мл</span><span>молока</span></li>
+          <li><span class="qty">200 мл</span><span>тёплой воды</span></li>
+          <li><span class="qty">2 шт</span><span>яйца</span></li>
+          <li><span class="qty">200 г</span><span>муки</span></li>
+          <li><span class="qty">1/2 ч. л.</span><span>соли</span></li>
+          <li><span class="qty">2 ст. л.</span><span>сахара</span></li>
+          <li><span class="qty">50 мл</span><span>растительного масла</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>Взять чистую сухую пластиковую бутылку (удобно с воронкой).</li>
+          <li>Засыпать и залить всё внутрь: сначала муку, сахар, соль, затем вбить яйца, влить молоко, тёплую воду и масло.</li>
+          <li>Плотно закрыть крышкой и тщательно взболтать несколько минут до исчезновения комочков.</li>
+          <li>Убрать бутылку с тестом в холодильник на 30 минут.</li>
+          <li>Разогреть сковороду, при необходимости смазать маслом. Наливать тесто прямо из бутылки, регулируя объём, и выпекать тонкие блины с двух сторон до золотистого цвета.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 6 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">6</div>
+      <h2>Медово-соевый соус с горчицей</h2>
+    </div>
+    <img class="sketch" src="img/r4.webp" alt="Скетч: банки с соусами, мёд, кетчуп, соевый соус, сотейник" loading="lazy">
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">40 г</span><span>мёда</span></li>
+          <li><span class="qty">40 г</span><span>соевого соуса</span></li>
+          <li><span class="qty">20 г</span><span>горчицы</span></li>
+        </ul>
+      </div>
+      <p class="use"><b>Где использовать:</b> маринад для курицы и свинины,
+         глазировка рёбер, заправка к тёплым салатам, овощи на гриле.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 7 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">7</div>
+      <h2>Быстрый барбекю-соус</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">45 г</span><span>кетчупа</span></li>
+          <li><span class="qty">15 г</span><span>соевого соуса</span></li>
+          <li><span class="qty">15 г</span><span>яблочного уксуса</span></li>
+          <li><span class="qty">5 г</span><span>мёда</span></li>
+          <li><span class="qty">2 г</span><span>копчёной паприки</span></li>
+        </ul>
+      </div>
+      <p class="use"><b>Где использовать:</b> бургеры, рёбра, курица,
+         картофель по-деревенски.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 8 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">8</div>
+      <h2>Классический сырный соус</h2>
+    </div>
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">100 г</span><span>твёрдого сыра (чеддер / гауда)</span></li>
+          <li><span class="qty">50 г</span><span>молока</span></li>
+          <li><span class="qty">15 г</span><span>сливочного масла</span></li>
+          <li><span class="qty">2 г</span><span>муки</span></li>
+          <li><span class="qty">по вкусу</span><span class="add">соль</span></li>
+        </ul>
+      </div>
+      <p class="use"><b>Где использовать:</b> паста, брокколи, картофель фри.</p>
+    </div>
+  </article>
+
+  <div class="divider"><span>❦</span></div>
+
+  <!-- ─── Рецепт 9 ─── -->
+  <article class="recipe">
+    <div class="recipe-head">
+      <div class="no">9</div>
+      <h2>Тесто для лепки</h2>
+    </div>
+    <img class="sketch" src="img/r5.webp" alt="Скетч: кастрюля с тестом, мука, вода, соль, масло, краски" loading="lazy">
+    <div class="recipe-body">
+      <div class="part">
+        <h3>Ингредиенты</h3>
+        <ul class="ing">
+          <li><span class="qty">1 стакан</span><span>муки</span></li>
+          <li><span class="qty">1 стакан</span><span>тёплой воды</span></li>
+          <li><span class="qty">0,5 стакана</span><span>соли</span></li>
+          <li><span class="qty">1 ст. л.</span><span>лимонной кислоты</span></li>
+          <li><span class="qty">2 ст. л.</span><span>растительного масла</span></li>
+          <li><span class="qty">по желанию</span><span class="add">пищевые красители или гуашь</span></li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Приготовление</h3>
+        <ol class="steps">
+          <li>В тёплую воду добавить соль и лимонную кислоту. Перемешать.</li>
+          <li>Добавить муку, масло и снова перемешать.</li>
+          <li>Поставить на средний огонь. Всё время мешать, пока масса не загустеет и не станет однородной.</li>
+        </ol>
+      </div>
     </div>
   </article>
 
