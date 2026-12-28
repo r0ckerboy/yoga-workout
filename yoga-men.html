@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe2">
+<title>8 упражнений для спины · тренировка</title>
+<style>
+  :root{
+    --paper:#f5efe2; --grid:#d9cfb8; --ink:#16130f; --muted:#6b6254;
+    --yellow:#ffd60a; --red:#e23b2e; --card:#fffdf7;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--paper);
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size:28px 28px;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:18px 14px 48px}
+  header{padding:8px 2px 16px}
+  .eyebrow{display:inline-block;background:var(--yellow);border:2px solid var(--ink);
+    border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(26px,7vw,38px);line-height:1.02;margin:10px 0 8px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted);font-size:14px;max-width:46ch}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{background:var(--card);border:1px solid var(--grid);border-radius:10px;
+    padding:6px 10px;font-size:12px;color:var(--muted)}
+  .chip b{color:var(--ink);font-size:13px}
+
+  .bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;
+    padding:10px 0;margin-bottom:6px;background:var(--paper);
+    background-image:inherit;background-size:28px 28px;
+    border-bottom:1px solid var(--grid)}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--ink);
+    background:var(--card);color:var(--ink);padding:10px 14px;font-size:14px;font-weight:700}
+  button:active{transform:translateY(1px)}
+  .primary{background:var(--yellow)}
+  .stat{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+
+  .grid{display:flex;flex-direction:column;gap:16px}
+  .card{background:var(--card);border:2px solid var(--ink);border-radius:20px;overflow:hidden;
+    box-shadow:4px 4px 0 var(--ink);transition:box-shadow .15s, transform .15s}
+  .card.active{box-shadow:4px 4px 0 var(--red);transform:translateY(-1px)}
+  .card.done{opacity:.72}
+  .card.done .num{background:var(--ink);color:var(--yellow)}
+  .media{position:relative;background:#fff}
+  .media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .num{position:absolute;top:10px;left:10px;background:var(--yellow);border:2px solid var(--ink);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    font-size:14px;font-weight:800}
+  .body{padding:14px 16px 18px}
+  .body h2{font-size:15px;letter-spacing:.04em;margin:0 0 8px}
+  .how{margin:0 0 6px;font-size:15px}
+  .why{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .tmr{display:flex;align-items:center;gap:10px}
+  .clock{font-variant-numeric:tabular-nums;font-size:26px;font-weight:800;letter-spacing:.02em;
+    min-width:78px}
+  .start{flex:1;background:var(--yellow);min-height:46px;font-size:15px}
+  .start.run{background:var(--red);color:#fff;border-color:var(--ink)}
+  .reset{min-width:46px;min-height:46px;padding:0;font-size:18px}
+  .navback{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .navback a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;
+    background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px}
+  footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--grid);
+    font-size:12px;color:var(--muted)}
+  footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Yoga · мужчинам · 10 поз</span>
+    <h1>10 поз йоги<br>для мужчин</h1>
+    <p>Подборка из рилса @yoga_bar_gaukhar. Каждая поза под задачу: щитовидка, осанка, шея, спина, ноги, стресс.
+       Жми «старт» и держи по таймеру.</p>
+    <div class="stats">
+      <span class="chip"><b>10</b> поз</span>
+      <span class="chip"><b>~6:30</b> всего</span>
+      <span class="chip">коврик</span>
+    </div>
+  </header>
+
+  <div class="bar">
+    <button class="primary" id="all">▶ всё по порядку</button>
+    <button id="stop">■</button>
+    <button id="res">↺</button>
+    <span class="stat" id="stat"></span>
+  </div>
+
+  <div class="grid" id="grid">
+    <article class="card" data-sec="5">
+      <div class="body">
+        <h2>1. ЩИТОВИДНАЯ ЖЕЛЕЗА</h2>
+        <p class="how">Мягкий наклон головы вперёд, подбородок тянется к груди. Держим 5 секунд, 3–5 подходов.</p>
+        <p class="why">Поддержка щитовидной железы.</p>
+        <div class="tmr"><span class="clock">5 сек</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="15">
+      <div class="body">
+        <h2>2. ПРОТИВ ВЫПАДЕНИЯ ВОЛОС</h2>
+        <p class="how">Поза с опорой, голова опущена, шея расслаблена. Удержание 15 секунд, 3 подхода.</p>
+        <p class="why">Приток крови к голове, снятие зажима в шее.</p>
+        <div class="tmr"><span class="clock">15 сек</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="20">
+      <div class="body">
+        <h2>3. ОСАНКА И РОСТ</h2>
+        <p class="how">Вытяжение вверх: тянуться макушкой к потолку, плечи опущены. 20 секунд, 3 подхода.</p>
+        <p class="why">Коррекция осанки и поддержка роста.</p>
+        <div class="tmr"><span class="clock">20 сек</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="30">
+      <div class="body">
+        <h2>4. МУЖСКОЕ ЗДОРОВЬЕ</h2>
+        <p class="how">Скрутка/вращение на коврике. 50 повторений.</p>
+        <p class="why">Поддержка мужского репродуктивного здоровья.</p>
+        <div class="tmr"><span class="clock">50 повторов</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="30">
+      <div class="body">
+        <h2>5. ВЕРХ СПИНЫ И ВЫНОСЛИВОСТЬ</h2>
+        <p class="how">Упражнение на верх спины. 30 повторений, 3 подхода.</p>
+        <p class="why">Укрепление верхней части спины и развитие выносливости.</p>
+        <div class="tmr"><span class="clock">30 повторов × 3</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="40">
+      <div class="body">
+        <h2>6. КОРРЕКЦИЯ СУТУЛОСТИ</h2>
+        <p class="how">Раскрытие грудной клетки, лопатки сводятся. Удержание 40 секунд, 3 подхода.</p>
+        <p class="why">Коррекция сведённых вперёд плеч.</p>
+        <div class="tmr"><span class="clock">40 сек</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="40">
+      <div class="body">
+        <h2>7. СНЯТИЕ БОЛИ В ШЕЕ</h2>
+        <p class="how">Мягкое вытяжение шеи. Держать 40 секунд.</p>
+        <p class="why">Снятие боли в шее.</p>
+        <div class="tmr"><span class="clock">40 сек</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="60">
+      <div class="body">
+        <h2>8. УКРЕПЛЕНИЕ НОГ</h2>
+        <p class="how">Удержание стоя или в полуприседе. 1 минута.</p>
+        <p class="why">Укрепление ног.</p>
+        <div class="tmr"><span class="clock">1 мин</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="30">
+      <div class="body">
+        <h2>9. КОШКА-КОРОВА</h2>
+        <p class="how">На четвереньках: прогиб и округление спины поочерёдно. 30 секунд, 3 подхода.</p>
+        <p class="why">Снятие боли в спине.</p>
+        <div class="tmr"><span class="clock">30 сек × 3</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+    <article class="card" data-sec="60">
+      <div class="body">
+        <h2>10. СНЯТИЕ СТРЕССА</h2>
+        <p class="how">Удержание позы с глубоким дыханием. 1 минута.</p>
+        <p class="why">Снятие стресса.</p>
+        <div class="tmr"><span class="clock">1 мин</span><button class="start">▶ старт</button><button class="reset">↺</button></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="navback">
+    <a href="index.html">← главная</a>
+    <a href="yoga.html">йога для спины</a>
+    <a href="diary.html">дневник</a>
+    <a href="kettlebell.html">гиря</a>
+  </div>
+
+  <footer>
+    Источник: Instagram <a href="https://www.instagram.com/reel/DfhD2I-CL-v/">@yoga_bar_gaukhar</a> · рил 09.11.2026.
+    Повторения (пп. 4–5) — счётчик не нужен, считай вручную.
+  </footer>
+</div>
+<script>
+(function(){
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const stat = document.getElementById('stat');
+  let seq = null, seqIdx = 0;
+
+  const fmt = s => String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function setStat(){
+    const done = cards.filter(c=>c.classList.contains('done')).length;
+    stat.textContent = done+' / '+cards.length;
+  }
+  setStat();
+
+  function resetCard(c){
+    c.querySelector('.clock').textContent = fmt(Number(c.dataset.sec));
+    c.classList.remove('done','active');
+    const b = c.querySelector('.start');
+    b.textContent = '▶ старт'; b.classList.remove('run');
+  }
+
+  function startCard(c){
+    if (c._int) clearInterval(c._int);
+    let left = Number(c.dataset.sec);
+    const clock = c.querySelector('.clock'), btn = c.querySelector('.start');
+    c.classList.add('active'); c.classList.remove('done');
+    btn.textContent = '⏸ пауза'; btn.classList.add('run');
+    clock.textContent = fmt(left);
+    c.scrollIntoView({behavior:'smooth', block:'center'});
+    c._int = setInterval(()=>{
+      left--; clock.textContent = fmt(Math.max(left,0));
+      if (left <= 0){
+        clearInterval(c._int); c._int = null;
+        c.classList.remove('active'); c.classList.add('done');
+        btn.textContent = '✓ готово'; btn.classList.remove('run');
+        setStat();
+        if (seq !== null && seqIdx < cards.length-1){ seqIdx++; startCard(cards[seqIdx]); }
+        else if (seq !== null){ stopAll(); }
+      }
+    },1000);
+  }
+
+  function stopAll(){
+    cards.forEach(c=>{
+      if (c._int){ clearInterval(c._int); c._int = null; }
+      c.classList.remove('active');
+      const b = c.querySelector('.start');
+      if (!c.classList.contains('done')){ b.textContent = '▶ старт'; b.classList.remove('run'); }
+    });
+    seq = null;
+  }
+
+  cards.forEach(c=>{
+    c.querySelector('.start').addEventListener('click', ()=>{
+      if (c._int){ clearInterval(c._int); c._int=null; c.classList.remove('active');
+        c.querySelector('.start').textContent='▶ старт'; c.querySelector('.start').classList.remove('run'); }
+      else startCard(c);
+    });
+    c.querySelector('.reset').addEventListener('click', ()=>{
+      if (c._int) clearInterval(c._int); c._int=null; resetCard(c);
+    });
+  });
+
+  document.getElementById('all').addEventListener('click', ()=>{ stopAll(); seqIdx=0; seq=true; startCard(cards[0]); });
+  document.getElementById('stop').addEventListener('click', stopAll);
+  document.getElementById('res').addEventListener('click', ()=>{ stopAll(); cards.forEach(resetCard); setStat(); });
+})();
+</script>
+</body>
+</html>
